@@ -1,0 +1,234 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nurt Poznań | Plener, Muzyka, Chill nad Wartą</title>
+    <style>
+        /* Stylistyka: Nightlife, Plener, Neon, Chill */
+        :root {
+            --bg-color: #111111; /* Bardzo głęboka czerń/szarość */
+            --bg-card: #1c1c1c;
+            --text-main: #f5f5f5; /* Jasny szary dla czytelności */
+            --primary: #d4ff00; /* Neonowy żółto-zielony (z ich logo) */
+            --primary-hover: #bce600;
+            --white: #ffffff;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Helvetica Neue', Arial, sans-serif; background-color: var(--bg-color); color: var(--text-main); line-height: 1.6; overflow-x: hidden; }
+        h1, h2, h3, h4, .logo { font-family: 'Arial', sans-serif; font-weight: 900; text-transform: uppercase; }
+        
+        html { scroll-behavior: smooth; scroll-padding-top: 80px; }
+
+        /* Nawigacja */
+        nav { display: flex; justify-content: space-between; align-items: center; padding: 20px 5vw; background: rgba(17, 17, 17, 0.9); position: sticky; top: 0; z-index: 100; backdrop-filter: blur(10px); border-bottom: 1px solid rgba(255,255,255,0.05); }
+        .logo { font-size: 28px; color: var(--white); display: flex; align-items: center; gap: 5px; letter-spacing: 2px; }
+        .logo span { color: var(--primary); }
+        
+        nav ul { display: flex; list-style: none; gap: 35px; align-items: center; }
+        nav ul li a { text-decoration: none; color: var(--white); font-size: 14px; font-weight: bold; letter-spacing: 1px; transition: 0.3s; }
+        nav ul li a:hover { color: var(--primary); }
+
+        .hamburger { display: none; flex-direction: column; gap: 6px; cursor: pointer; z-index: 101; }
+        .hamburger span { width: 30px; height: 3px; background-color: var(--white); transition: 0.3s; }
+        .mobile-only { display: none; }
+
+        /* Przyciski */
+        .btn { display: inline-block; padding: 15px 35px; background-color: var(--primary); color: #000 !important; text-decoration: none; font-size: 14px; font-weight: 900; letter-spacing: 1px; transition: 0.3s; border: 2px solid var(--primary); }
+        .btn:hover { background-color: transparent; color: var(--primary) !important; }
+        .btn-outline { background-color: transparent; color: var(--white) !important; border: 2px solid var(--white); }
+        .btn-outline:hover { border-color: var(--primary); color: var(--primary) !important; }
+
+        /* Hero */
+        .hero { 
+            height: 90vh; 
+            display: flex; 
+            align-items: center; 
+            justify-content: center;
+            text-align: center;
+            background: linear-gradient(rgba(17,17,17,0.6), rgba(17,17,17,0.9)), 
+                        url('https://images.unsplash.com/photo-1713450606043-4bc520be8ba8?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D') center/cover; 
+        }
+        .hero-content { max-width: 800px; padding: 20px; }
+        .hero-content h1 { font-size: 70px; color: var(--white); margin-bottom: 20px; line-height: 1; letter-spacing: 2px; }
+        .hero-content h1 span { color: var(--primary); }
+        .hero-content p { font-size: 20px; color: #ccc; margin-bottom: 40px; font-weight: 300; }
+
+        /* Sekcje */
+        section { padding: 100px 5vw; max-width: 1200px; margin: 0 auto; }
+        h2 { font-size: 45px; text-align: center; margin-bottom: 20px; color: var(--white); }
+        h2 span { color: var(--primary); }
+        .section-subtitle { text-align: center; color: #aaa; margin-bottom: 60px; font-size: 18px; max-width: 700px; margin-left: auto; margin-right: auto; }
+
+        /* Klimat & Eventy */
+        .vibe-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px; }
+        .vibe-card { background: var(--bg-card); padding: 40px; border-radius: 0; border-left: 5px solid var(--primary); transition: 0.3s; }
+        .vibe-card:hover { transform: translateY(-5px); background: #222; }
+        .vibe-card h4 { font-size: 24px; margin-bottom: 15px; color: var(--white); }
+        .vibe-card p { font-size: 15px; color: #aaa; }
+
+        /* Menu / Gastro */
+        .menu-section { background-color: var(--bg-card); padding: 100px 5vw; margin-top: 50px; }
+        .menu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 40px; max-width: 1200px; margin: 0 auto; }
+        .menu-item { text-align: center; }
+        .menu-item img { width: 100%; height: 250px; object-fit: cover; margin-bottom: 20px; filter: grayscale(20%); transition: 0.3s; }
+        .menu-item:hover img { filter: grayscale(0%); }
+        .menu-item h4 { font-size: 22px; color: var(--primary); margin-bottom: 10px; }
+        .menu-item p { color: #ccc; font-size: 15px; }
+
+        /* Opinie */
+        .reviews-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .review-card { background: #181818; padding: 40px; position: relative; border: 1px solid #333; }
+        .stars { color: var(--primary); font-size: 20px; margin-bottom: 15px; letter-spacing: 2px; }
+        .review-text { font-style: italic; color: #ddd; margin-bottom: 25px; font-size: 15px; line-height: 1.8; }
+        .review-author { font-weight: bold; text-transform: uppercase; font-size: 14px; letter-spacing: 1px; color: var(--primary); }
+
+        /* Stopka */
+        footer { background: #0a0a0a; padding: 80px 5vw 40px; border-top: 1px solid #222; }
+        .footer-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 50px; max-width: 1200px; margin: 0 auto; }
+        .footer-col h4 { font-size: 18px; margin-bottom: 25px; color: var(--white); }
+        .footer-col p { color: #888; margin-bottom: 12px; font-size: 15px; }
+        .footer-col strong { color: var(--primary); }
+        
+        .social-btn { display: inline-flex; align-items: center; justify-content: center; width: 50px; height: 50px; background: #222; border-radius: 50%; color: var(--white); transition: 0.3s; margin-right: 10px; margin-top: 15px; }
+        .social-btn:hover { background: var(--primary); }
+        .social-btn svg { width: 22px; height: 22px; fill: currentColor; }
+        .social-btn:hover svg { fill: #000; }
+
+        .footer-bottom { text-align: center; margin-top: 60px; padding-top: 20px; border-top: 1px solid #222; font-size: 13px; color: #555; }
+
+        /* Wersja Mobilna */
+        @media (max-width: 768px) {
+            .hamburger { display: flex; }
+            nav ul { position: fixed; top: 0; right: -100%; width: 100%; height: 100vh; background: var(--bg-color); flex-direction: column; justify-content: center; transition: 0.4s ease; gap: 30px; }
+            nav ul.active { right: 0; }
+            nav ul li a { font-size: 20px; }
+            .mobile-only { display: block; }
+            
+            .hero-content h1 { font-size: 45px; }
+            h2 { font-size: 35px; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="logo">NURT <span>~</span></div>
+        <div class="hamburger" onclick="toggleMenu()"><span></span><span></span><span></span></div>
+        <ul id="navMenu">
+            <li><a href="#klimat" onclick="toggleMenu()">Klimat</a></li>
+            <li><a href="#bar" onclick="toggleMenu()">Gastro & Bar</a></li>
+            <li><a href="#opinie" onclick="toggleMenu()">Opinie</a></li>
+            <li><a href="#kontakt" onclick="toggleMenu()">Kontakt</a></li>
+            <li class="mobile-only"><a href="https://www.instagram.com/nurt_poznan" target="_blank" class="btn">Instagram</a></li>
+        </ul>
+    </nav>
+
+    <header class="hero">
+        <div class="hero-content">
+            <h1>WARTO TU <span>BYĆ</span></h1>
+            <p>Wir rozmów, inspirujący ludzie, chill, muzyka i plener. Najlepsze miejsce z muzyką disco/house nad Wartą w Poznaniu.</p>
+            <div style="display: flex; gap: 15px; justify-content: center; flex-wrap: wrap;">
+                <a href="#klimat" class="btn">Odkryj Nurt</a>
+                <a href="#kontakt" class="btn btn-outline">Jak trafić?</a>
+            </div>
+        </div>
+    </header>
+
+    <section id="klimat">
+        <h2>Muzyka & <span>Plener</span></h2>
+        <p class="section-subtitle">Miejsce otwarte cały tydzień z darmowym wejściem. Zawsze znajdziesz tu coś dla siebie.</p>
+        
+        <div class="vibe-grid">
+            <div class="vibe-card">
+                <h4>Elektronika</h4>
+                <p>Klubowe brzmienia pod gołym niebem. Gościmy artystów i DJ-ów z całej Polski. Disco, house, techno i najlepsze wibracje.</p>
+            </div>
+            <div class="vibe-card">
+                <h4>Wydarzenia</h4>
+                <p>Nurt to nie tylko imprezy. Organizujemy regularnie PubQuizy, występy Stand-Up oraz niezapomniane noce z Silent Disco.</p>
+            </div>
+            <div class="vibe-card">
+                <h4>Chill nad Wartą</h4>
+                <p>Leżaki, oświetlenie rozwieszone między drzewami, niesamowici ludzie i unikalny, luźny klimat, o którym wszyscy mówią.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="menu-section" id="bar">
+        <h2>Bar & <span>Gastro</span></h2>
+        <p class="section-subtitle">Dbamy o to, byś nie bawił się o suchym pysku.</p>
+        
+        <div class="menu-grid">
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1686723383570-9ef53690258c?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Szoty">
+                <h4>Autorskie Szoty</h4>
+                <p>Nasza duma. Spróbuj legendarnych, robionych na miejscu shotów: świeżej Bazyliówki i aromatycznej Wiśniówki.</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1513104890138-7c749659a591?q=80&w=800" alt="Pizza">
+                <h4>Mega Pizza</h4>
+                <p>Głodny? Wpadaj na naszą świetną pizzę serwowaną z dobrą oliwą. Idealna na gastro-fazę po tańcach pod chmurką.</p>
+            </div>
+            <div class="menu-item">
+                <img src="https://images.unsplash.com/photo-1566633806327-68e152aaf26d?q=80&w=1170&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" alt="Drinki">
+                <h4>Drinki & Piwko</h4>
+                <p>Zimne, lane piwo i klasyczne koktajle. Nasi barmani zadbają o to, żeby w Twoim szkle nigdy nie brakowało procentów.</p>
+            </div>
+        </div>
+    </div>
+
+    <section id="opinie">
+        <h2>Słowa z <span>Miasta</span></h2>
+        <p class="section-subtitle">Co mówią ludzie, którzy dali się porwać Nurtowi?</p>
+        
+        <div class="reviews-grid">
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Najlepsze miejsce z muzyką disco/house w plenerze z darmowym wejściem. Najlepszy klimat, super obsługa, coraz ciekawsze wydarzenia z artystami z całej Polski. Miejsce jest otwarte cały tydzień. Dodatkowe aktywności jak pubQuiz, Stand Up czy Silent Disco. Podczas każdego lata obowiązkowe miejsce do spędzania czasu."</p>
+                <div class="review-author">Tomek Moment</div>
+            </div>
+            <div class="review-card">
+                <div class="stars">★★★★★</div>
+                <p class="review-text">"Kolejne odwiedziny w nurcie. Tym razem na piwko i szota. Ich bazyliówka i wiśniówka własnej roboty, pierwsza klasa. W poprzednim roku jadłem pizzę i była mega dobra, w dodatku podawana z oliwą. (...) W niektóre dni odbywają się tu standupy czy koncerty. Miejsce z mega klimatem."</p>
+                <div class="review-author">Młody Jot</div>
+            </div>
+        </div>
+    </section>
+
+    <footer id="kontakt">
+        <div class="footer-grid">
+            <div class="footer-col">
+                <h4>NURT ~</h4>
+                <p>Wir rozmów, inspirujący ludzie, przypływ dobrej muzyki. Miejsce, które żyje nocą w samym sercu Poznania.</p>
+                <a href="https://www.instagram.com/nurt_poznan" target="_blank" class="social-btn" title="Instagram">
+                    <svg viewBox="0 0 448 512"><path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/></svg>
+                </a>
+            </div>
+            <div class="footer-col">
+                <h4>Gdzie jesteśmy?</h4>
+                <p>📍 ul. Wioślarska</p>
+                <p>&nbsp;&nbsp;&nbsp;&nbsp;61-136 Poznań</p>
+                <p style="margin-top: 15px;">📞 <a href="tel:513841695" style="color: var(--white); text-decoration: none;">513 841 695</a></p>
+            </div>
+            <div class="footer-col">
+                <h4>Godziny Otwarcia</h4>
+                <p>Pon - Czw: <strong>16:00 – 23:00</strong></p>
+                <p>Piątek: <strong>16:00 – 01:00</strong></p>
+                <p>Sobota: <strong>12:00 – 01:00</strong></p>
+                <p>Niedziela: <strong>12:00 – 23:00</strong></p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Nurt Poznań. Projekt: [Maksymilian Kądziołka-Nowak]</p>
+        </div>
+    </footer>
+
+    <script>
+        function toggleMenu() {
+            document.getElementById('navMenu').classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
